@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - The Papad House</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="about-page">
+
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="menu-btn"><i class="fa-solid fa-arrow-left"></i></a>
+            <h1 class="logo" style="color: white !important;">About Us</h1>
+        </div>
+        <div class="header-right">
+            <div class="cart-icon-container" id="cartIconBtn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" style="padding-bottom: 40px; max-width: 600px; margin: 0 auto;">
+        <div style="text-align: center; margin: 20px 0;">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=400" alt="Cooking with Love" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 15px;">
+            <h2 style="color: var(--primary-color); font-size: 22px; margin-bottom: 15px;">The Heart Behind Our Flavors:<br>Meet Vijaya Arora</h2>
+        </div>
+
+        <div style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 22px; border-radius: 12px; box-shadow: 0 2px 8px var(--shadow); line-height: 1.6; font-size: 15px; text-align: justify;">
+            <p style="margin-bottom: 15px;">Welcome to <b>The Papad House</b>, where every crunchy bite tells a story of love, dedication, and deep-rooted traditions. The guiding light and soul behind our kitchen is Mrs. Vijaya Arora, a proud resident of the historic city of Ajmer, Rajasthan. A woman of immense hard work and an unstoppable spirit, Aunty infuses her kitchen with pure devotion, drawing her daily strength and inspiration from her deep faith in Lord Shiva and Lord Krishna. For her, cooking is not just a business; it is a sacred offering of love.</p>
+            
+            <p>At The Papad House, our papads, kurdais, and snacks are crafted with the finest organic ingredients, sun-dried to perfection under the open skies of Rajasthan, and prepared with 100% hygienic standards. Every crisp layer brings you the authentic, nostalgic taste of home-cooked heritage passed down through generations. When you choose us, you don't just buy a product—you support the relentless dedication of a mother’s hardworking hands and bring the true essence of traditional Rajasthani love straight to your dining table.</p>
+        </div>
+    </main>
+
+    <footer class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="categories.html" class="nav-item"><i class="fa-solid fa-table-cells-large"></i><span>Categories</span></a>
+        <a href="contact.html" class="nav-item"><i class="fa-solid fa-phone"></i><span>Contact Us</span></a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-heart"></i><span>Wishlist</span></a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-box"></i><span>My Orders</span></a>
+    </footer>
+
+    <script>
+        // Sync persistent Dark Mode instantly on load
+        document.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem('siteTheme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            // Sync cart counter badge from local storage
+            let localCart = JSON.parse(localStorage.getItem('houseCart')) || {};
+            let count = 0;
+            for(let k in localCart) { count += localCart[k].qty; }
+            document.getElementById('cartCount').innerText = count;
+        });
+    </script>
+</body>
+</html>

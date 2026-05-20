@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - The Papad House</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="categories-page">
+
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="menu-btn"><i class="fa-solid fa-arrow-left"></i></a>
+            <h1 class="logo" style="color: white !important;">Categories</h1>
+        </div>
+        <div class="header-right">
+            <div class="cart-icon-container" id="cartIconBtn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="category-layout-container">
+        
+        <aside class="category-sidebar" id="categorySidebar">
+            <button class="cat-menu-item active" data-cat="seasonal"><i class="fa-solid fa-cloud-sun"></i><span>Seasonal Trend</span></button>
+            <button class="cat-menu-item" data-cat="instant"><i class="fa-solid fa-bolt"></i><span>Instant Food</span></button>
+            <button class="cat-menu-item" data-cat="millet"><i class="fa-solid fa-seedling"></i><span>Millet Superfood</span></button>
+            <button class="cat-menu-item" data-cat="snacks"><i class="fa-solid fa-cookie"></i><span>Snacks & Namkeen</span></button>
+            <button class="cat-menu-item" data-cat="pickle"><i class="fa-solid fa-jar"></i><span>Pickle & More</span></button>
+            <button class="cat-menu-item" data-cat="chutney"><i class="fa-solid fa-mortar-pestle"></i><span>Chutney & Masala</span></button>
+            <button class="cat-menu-item" data-cat="vadai"><i class="fa-solid fa-circle-dot"></i><span>Vadai</span></button>
+            <button class="cat-menu-item" data-cat="papadPage"><i class="fa-solid fa-circle"></i><span>Papad & More</span></button>
+        </aside>
+
+        <main class="category-products-area">
+            <div class="category-header-banner">
+                <h2 id="currentCategoryTitle">SEASONAL TREND</h2>
+                <button class="back-to-subcats-btn" id="backToSubcats" style="display: none;"><i class="fa-solid fa-chevron-left"></i> Back</button>
+            </div>
+            
+            <div id="dynamicCategoryContent"></div>
+        </main>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Your Cart</h3>
+            <button class="close-cart-btn" id="closeCartDrawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items-container" id="cartItemsList">
+            <p class="empty-cart-msg">Your cart is empty!</p>
+        </div>
+        <div class="cart-summary-panel">
+            <div class="summary-row"><span>Subtotal:</span><span id="summarySubtotal">₹0.00</span></div>
+            <div class="summary-row"><span>Shipping Charge:</span><span id="summaryShipping">₹40.00</span></div>
+            <div class="summary-row"><span>GST (2%):</span><span id="summaryGST">₹0.00</span></div>
+            <hr class="summary-divider">
+            <div class="summary-row total-row-green"><span>Grand Total:</span><span id="summaryGrandTotal">₹0.00</span></div>
+            <button class="checkout-whatsapp-btn" id="localCheckoutWhatsappBtn"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Item added to cart!</div>
+
+    <footer class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="categories.html" class="nav-item active"><i class="fa-solid fa-table-cells-large"></i><span>Categories</span></a>
+        <a href="contact.html" class="nav-item"><i class="fa-solid fa-phone"></i><span>Contact Us</span></a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-heart"></i><span>Wishlist</span></a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-box"></i><span>My Orders</span></a>
+    </footer>
+
+    <script>
+        let localCart = JSON.parse(localStorage.getItem('houseCart')) || {};
+        let localWishlist = JSON.parse(localStorage.getItem('houseWishlist')) || [];
+        let activeMainKey = 'seasonal';
+
+        // Names synchronized exactly with your folder images dataset
+        const categoryDatabase = {
+            seasonal: {
+                title: "Seasonal Trend",
+                subcats: [
+                    { id: "s_homemade", name: "Homemade", img: "images/traditional_home_papad.jpg" },
+                    { id: "s_papad", name: "Special Papad", img: "images/premium_garlic_moong_papad.jpg" },
+                    { id: "s_snacks", name: "Special Snacks", img: "images/crispy_rice_kurdai_pack.jpg" },
+                    { id: "s_ayurvedic", name: "Ayurvedic", img: "images/herbal_digestive_mix.jpg" },
+                    { id: "s_season", name: "Season Snacks", img: "images/monsoon_special_fryums.jpg" },
+                    { id: "s_combo", name: "Combo Deals", img: "images/mega_papad_saver_combo.jpg" }
+                ],
+                products: {
+                    s_homemade: [{ name: "Traditional Home Papad", price: 150, weight: "400gm", img: "images/traditional_home_papad.jpg" }],
+                    s_papad: [{ name: "Premium Garlic Moong Papad", price: 199, weight: "400gm", img: "images/premium_garlic_moong_papad.jpg" }],
+                    s_snacks: [{ name: "Crispy Rice Kurdai Pack", price: 180, weight: "400gm", img: "images/crispy_rice_kurdai_pack.jpg" }],
+                    s_ayurvedic: [{ name: "Herbal Digestive Mix", price: 99, weight: "200gm", img: "images/herbal_digestive_mix.jpg" }],
+                    s_season: [{ name: "Monsoon Special Fryums", price: 120, weight: "250gm", img: "images/monsoon_special_fryums.jpg" }],
+                    s_combo: [{ name: "Mega Papad Saver Combo", price: 349, weight: "800gm", img: "images/mega_papad_saver_combo.jpg" }]
+                }
+            },
+            instant: {
+                title: "Instant Food",
+                subcats: [
+                    { id: "i_instant", name: "Instant", img: "images/instant_upma_mix.jpg" },
+                    { id: "i_tea", name: "Tea", img: "images/chai_masala_pack.jpg" },
+                    { id: "i_pasta", name: "Pasta", img: "images/quick_macaroni_pasta.jpg" },
+                    { id: "i_wafer", name: "Waffer", img: "images/crispy_rice_kurdai_pack.jpg" },
+                    { id: "i_breakfast", name: "Breakfast", img: "images/instant_poha_cup_mix.jpg" },
+                    { id: "i_premix", name: "Premix", img: "images/ready_dosa_batter_powder.jpg" }
+                ],
+                products: {
+                    i_instant: [{ name: "Instant Upma Mix", price: 85, weight: "250gm", img: "images/instant_upma_mix.jpg" }],
+                    i_tea: [{ name: "Chai Masala Pack", price: 140, weight: "200gm", img: "images/chai_masala_pack.jpg" }],
+                    i_pasta: [{ name: "Quick Macaroni Pasta", price: 95, weight: "300gm", img: "images/quick_macaroni_pasta.jpg" }],
+                    i_wafer: [{ name: "Salted Potato Wafers", price: 70, weight: "150gm", img: "images/crispy_rice_kurdai_pack.jpg" }],
+                    i_breakfast: [{ name: "Instant Poha Cup Mix", price: 60, weight: "100gm", img: "images/instant_poha_cup_mix.jpg" }],
+                    i_premix: [{ name: "Ready Dosa Batter Powder", price: 110, weight: "400gm", img: "images/ready_dosa_batter_powder.jpg" }]
+                }
+            },
+            millet: {
+                title: "Millet Superfood",
+                subcats: [
+                    { id: "m_breakfast", name: "Breakfast Options", img: "images/ragi_pasta.jpg" },
+                    { id: "m_snacks", name: "Snacks", img: "images/crispy_rice_kurdai_pack.jpg" },
+                    { id: "m_cookies", name: "Cookies", img: "images/ragi_almond_cookies.jpg" },
+                    { id: "m_grains", name: "Grains & Aata", img: "images/pure_jowar_atta_flour.jpg" }
+                ],
+                products: {
+                    m_breakfast: [
+                        { name: "Fruit Rings (Multi Grain)", price: 165, weight: "300gm", img: "images/fruit_rings_(multi_grain).jpg" },
+                        { name: "Chocos Fruit Rings", price: 175, weight: "300gm", img: "images/fruit_rings_(multi_grain).jpg" },
+                        { name: "Chocos Cup Mix - Vanilla & Chocolate", price: 190, weight: "350gm", img: "images/chocos_cup_mix_vanilla_&_chocolate.jpg" },
+                        { name: "Chocos Chocolate Flavour", price: 150, weight: "250gm", img: "images/chocos_chocolate_flavour.jpg" },
+                        { name: "Ragi Pasta", price: 120, weight: "400gm", img: "images/ragi_pasta.jpg" },
+                        { name: "Jawar Pasta", price: 125, weight: "400gm", img: "images/jawar_pasta.jpg" },
+                        { name: "Jawar Idli Instant Mix", price: 110, weight: "500gm", img: "images/jawar_idli_instant_mix.jpg" },
+                        { name: "Khaman Dhokla Instant Mix", price: 99, weight: "400gm", img: "images/khaman_dhokla_instant_mix.jpg" },
+                        { name: "Jawar Rawa", price: 80, weight: "500gm", img: "images/jawar_rawa.jpg" },
+                        { name: "Ragi Rawa", price: 85, weight: "500gm", img: "images/ragi_rawa.jpg" },
+                        { name: "Poha Chevda", price: 90, weight: "300gm", img: "images/poha_chevda.jpg" }
+                    ],
+                    m_snacks: [{ name: "Roasted Jowar Puffs", price: 75, weight: "150gm", img: "images/roasted_jowar_puffs.jpg" }],
+                    m_cookies:[{ name: "Ragi Almond Cookies", price: 140, weight: "250gm", img: "images/ragi_almond_cookies.jpg" }],
+                    m_grains: [{ name: "Pure Jowar Atta Flour", price: 90, weight: "1kg", img: "images/pure_jowar_atta_flour.jpg" }]
+                }
+            },
+            snacks: {
+                title: "Snacks & Namkeen",
+                subcats: [
+                    { id: "sn_desi", name: "Desi Snack", img: "images/batata_sabudana_chakali.jpg" },
+                    { id: "sn_healthy", name: "Healthy Snacks", img: "images/diet_roasted_mamra_chana.jpg" },
+                    { id: "sn_farsan", name: "Farsan", img: "images/special_nylon_sev_farsan.jpg" },
+                    { id: "sn_roasted", name: "Roasted Snack", img: "images/roasted_jowar_puffs.jpg" },
+                    { id: "sn_millet", name: "Millet Snack", img: "images/poha_chevda.jpg" },
+                    { id: "sn_chips", name: "Chips", img: "images/spicy_banana_chips.jpg" }
+                ],
+                products: {
+                    sn_desi: [{ name: "Batata Sabudana Chakali", price: 199, weight: "400gm", img: "images/batata_sabudana_chakali.jpg" }],
+                    sn_healthy: [{ name: "Diet Roasted Mamra Chana", price: 80, weight: "200gm", img: "images/diet_roasted_mamra_chana.jpg" }],
+                    sn_farsan: [{ name: "Special Nylon Sev Farsan", price: 90, weight: "300gm", img: "images/special_nylon_sev_farsan.jpg" }],
+                    sn_roasted: [{ name: "Roasted Salted Makhana", price: 150, weight: "100gm", img: "images/roasted_jowar_puffs.jpg" }],
+                    sn_millet: [{ name: "Millet Crunchy Sev Mix", price: 110, weight: "250gm", img: "images/poha_chevda.jpg" }],
+                    sn_chips: [{ name: "Spicy Banana Chips", price: 85, weight: "200gm", img: "images/spicy_banana_chips.jpg" }]
+                }
+            },
+            pickle: {
+                title: "Pickles & More",
+                subcats: [
+                    { id: "p_pickle", name: "Pickle", img: "images/traditional_home_mango_pickle.jpg" },
+                    { id: "p_special", name: "Special Pickle", img: "images/spicy_red_chilli_stuffed_pickle.jpg" },
+                    { id: "p_murabba", name: "Murabba", img: "images/sweet_organic_amla_murabba.jpg" },
+                    { id: "p_amla", name: "Amla Special", img: "images/amla_chatpata_supari_bits.jpg" }
+                ],
+                products: {
+                    p_pickle: [{ name: "Traditional Home Mango Pickle", price: 150, weight: "250gm", img: "images/traditional_home_mango_pickle.jpg" }],
+                    p_special: [{ name: "Spicy Red Chilli Stuffed Pickle", price: 180, weight: "250gm", img: "images/spicy_red_chilli_stuffed_pickle.jpg" }],
+                    p_murabba: [{ name: "Sweet Organic Amla Murabba", price: 199, weight: "400gm", img: "images/sweet_organic_amla_murabba.jpg" }],
+                    p_amla: [{ name: "Amla Chatpata Suppari Bits", price: 90, weight: "150gm", img: "images/amla_chatpata_supari_bits.jpg" }]
+                }
+            },
+            chutney: {
+                title: "Chutney & Masala",
+                subcats: [
+                    { id: "c_chutney", name: "Chutney", img: "images/dry_garlic_coconut_chutney.jpg" },
+                    { id: "c_spices", name: "Spices", img: "images/whole_cloves_cardamom_blend.jpg" },
+                    { id: "c_chilli", name: "Dry Chilli", img: "images/premium_kashmiri_ri_dry_chilli.jpg" },
+                    { id: "c_masala", name: "Masala", img: "images/homemade_garam_masala_powder.jpg" },
+                    { id: "c_gravy", name: "Gravy", img: "images/ready_tomato_onion_gravy_paste.jpg" },
+                    { id: "c_powder", name: "Powder", img: "images/pure_turmeric_haldi_powder.jpg" }
+                ],
+                products: {
+                    c_chutney: [{ name: "Dry Garlic Coconut Chutney", price: 75, weight: "100gm", img: "images/dry_garlic_coconut_chutney.jpg" }],
+                    c_spices: [{ name: "Whole Cloves Cardamom Blend", price: 160, weight: "100gm", img: "images/whole_cloves_cardamom_blend.jpg" }],
+                    c_chilli: [{ name: "Premium Kashmiri Dry Chilli", price: 130, weight: "200gm", img: "images/premium_kashmiri_ri_dry_chilli.jpg" }],
+                    c_masala: [{ name: "Homemade Garam Masala Powder", price: 120, weight: "100gm", img: "images/homemade_garam_masala_powder.jpg" }],
+                    c_gravy: [{ name: "Ready Tomato Onion Gravy Paste", price: 99, weight: "300gm", img: "images/ready_tomato_onion_gravy_paste.jpg" }],
+                    c_powder: [{ name: "Pure Turmeric Haldi Powder", price: 80, weight: "250gm", img: "images/pure_turmeric_haldi_powder.jpg" }]
+                }
+            },
+            vadai: {
+                title: "Vadai",
+                subcats: [
+                    { id: "v_all", name: "All Type of Vade", img: "images/traditional_mix_del_al_sandge_vade.jpg" }
+                ],
+                products: {
+                    v_all: [{ name: "Traditional Mix Dal Sandge / Vade", price: 160, weight: "500gm", img: "images/traditional_mix_del_al_sandge_vade.jpg" }]
+                }
+            },
+            papadPage: {
+                title: "Papad & More",
+                subcats: [
+                    { id: "pp_papad", name: "Papad", img: "images/traditional_home_papad.jpg" },
+                    { id: "pp_kurdai", name: "Kurdai", img: "images/organic_wheat_gahu_kurdai.jpg" },
+                    { id: "pp_seviyan", name: "Seviyan", img: "images/hand-cut_traditional_seviyan.jpg" },
+                    { id: "pp_upwaas", name: "Upwaas Papad", img: "images/fasting_potato_fast_papad.jpg" },
+                    { id: "pp_chips", name: "Chips", img: "images/sun-dried_crispy_potato_chips.jpg" },
+                    { id: "pp_khakhra", name: "Khakhra", img: "images/crispy_handmade_whole_wheat_khakhra.jpg" },
+                    { id: "pp_vade", name: "Vade", img: "images/traditional_mix_del_al_sandge_vade.jpg" },
+                    { id: "pp_fryums", name: "Fryums", img: "images/colorful_rice_finger_tube_fryums.jpg" }
+                ],
+                products: {
+                    pp_papad: [{ name: "Handmade Premium Urad Papad", price: 190, weight: "400gm", img: "images/handmade_premium_urad_papad.jpg" }],
+                    pp_kurdai: [{ name: "Organic Wheat Gahu Kurdai", price: 199, weight: "400gm", img: "images/organic_wheat_gahu_kurdai.jpg" }],
+                    pp_seviyan: [{ name: "Hand-Cut Traditional Seviyan", price: 85, weight: "300gm", img: "images/hand-cut_traditional_seviyan.jpg" }],
+                    pp_upwaas: [{ name: "Fasting Potato Fast Papad", price: 180, weight: "400gm", img: "images/fasting_potato_fast_papad.jpg" }],
+                    pp_chips: [{ name: "Sun-Dried Crisp Potato Chips", price: 130, weight: "400gm", img: "images/sun-dried_crispy_potato_chips.jpg" }],
+                    pp_khakhra: [{ name: "Crispy Handmade Whole Wheat Khakhra", price: 95, weight: "250gm", img: "images/crispy_handmade_whole_wheat_khakhra.jpg" }],
+                    pp_vade: [{ name: "Homemade Moong Dal Badi Vade", price: 150, weight: "400gm", img: "images/traditional_mix_del_al_sandge_vade.jpg" }],
+                    pp_fryums: [{ name: "Colorful Rice Finger Tube Fryums", price: 110, weight: "300gm", img: "images/colorful_rice_finger_tube_fryums.jpg" }]
+                }
+            }
+        };
+
+        // UI MANAGEMENT LOGICS
+        function renderSubCategories() {
+            const container = document.getElementById('dynamicCategoryContent');
+            if(!container) return;
+            container.innerHTML = '';
+            document.getElementById('backToSubcats').style.display = 'none';
+
+            const wrapper = document.createElement('div');
+            wrapper.classList.add('subcat-list-container');
+
+            categoryDatabase[activeMainKey].subcats.forEach(sub => {
+                const card = document.createElement('div');
+                card.classList.add('subcat-row-card');
+                card.innerHTML = `
+                    <div class="subcat-left-info">
+                        <img src="${sub.img}" alt="${sub.name}" onerror="this.src='https://via.placeholder.com/60?text=Papad'">
+                        <span>${sub.name}</span>
+                    </div>
+                    <div class="subcat-right-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                `;
+                card.addEventListener('click', () => renderProducts(sub.id, sub.name));
+                wrapper.appendChild(card);
+            });
+            container.appendChild(wrapper);
+        }
+
+        function renderProducts(subId, subName) {
+            const container = document.getElementById('dynamicCategoryContent');
+            if(!container) return;
+            container.innerHTML = '';
+            document.getElementById('backToSubcats').style.display = 'block';
+            document.getElementById('currentCategoryTitle').innerText = subName.toUpperCase();
+
+            const prods = categoryDatabase[activeMainKey].products[subId] || [];
+            if(prods.length === 0) {
+                container.innerHTML = '<p class="empty-cart-msg">No products available yet!</p>';
+                return;
+            }
+
+            const grid = document.createElement('div');
+            grid.classList.add('cat-product-grid');
+
+            prods.forEach(p => {
+                const card = document.createElement('div');
+                card.classList.add('product-card');
+                card.innerHTML = `
+                    <img src="${p.img || 'https://via.placeholder.com/150?text=Papad'}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/150?text=Papad'">
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p class="weight">${p.weight || '400gm'}</p>
+                        <div class="price-container"><span class="price">₹${p.price}</span></div>
+                        <div class="card-actions">
+                            <button class="add-btn" data-name="${p.name}" data-price="${p.price}">Add</button>
+                            <button class="wish-btn" data-name="${p.name}"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                `;
+                
+                card.querySelector('.add-btn').addEventListener('click', function() {
+                    localAddToCart(this.getAttribute('data-name'), parseFloat(this.getAttribute('data-price')));
+                });
+                card.querySelector('.wish-btn').addEventListener('click', function() {
+                    localToggleWishlist(this.getAttribute('data-name'), this);
+                });
+
+                if(localWishlist.includes(p.name)) {
+                    const icon = card.querySelector('.wish-btn');
+                    icon.classList.add('active');
+                    icon.innerHTML = '<i class="fa-solid fa-heart" style="color: #d32f2f;"></i>';
+                }
+
+                grid.appendChild(card);
+            });
+            container.appendChild(grid);
+        }
+
+        function localAddToCart(name, price) {
+            if(localCart[name]) { localCart[name].qty += 1; }
+            else { localCart[name] = { price: price, qty: 1 }; }
+            saveAndSync();
+            showLocalToast(`${name} added to cart!`);
+        }
+
+        function localToggleWishlist(name, btn) {
+            const idx = localWishlist.indexOf(name);
+            if(idx > -1) {
+                localWishlist.splice(idx, 1);
+                btn.innerHTML = '<i class="fa-regular fa-heart"></i>';
+                showLocalToast("Removed from Wishlist!");
+            } else {
+                localWishlist.push(name);
+                btn.innerHTML = '<i class="fa-solid fa-heart" style="color: #d32f2f;"></i>';
+                showLocalToast("Added to Wishlist! ❤️");
+            }
+            localStorage.setItem('houseWishlist', JSON.stringify(localWishlist));
+        }
+
+        function saveAndSync() {
+            localStorage.setItem('houseCart', JSON.stringify(localCart));
+            let total = 0;
+            for(let k in localCart) { total += localCart[k].qty; }
+            document.getElementById('cartCount').innerText = total;
+        }
+
+        function showLocalToast(msg) {
+            const toast = document.getElementById('toast');
+            if(toast) {
+                toast.innerText = msg;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2200);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const activeTheme = localStorage.getItem('siteTheme') || 'light';
+            if (activeTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
+            document.querySelectorAll('.cat-menu-item').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.cat-menu-item').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    activeMainKey = this.getAttribute('data-cat');
+                    document.getElementById('currentCategoryTitle').innerText = categoryDatabase[activeMainKey].title.toUpperCase();
+                    renderSubCategories();
+                });
+            });
+
+            document.getElementById('backToSubcats').addEventListener('click', () => {
+                document.getElementById('currentCategoryTitle').innerText = categoryDatabase[activeMainKey].title.toUpperCase();
+                renderSubCategories();
+            });
+
+            let initCount = 0;
+            for(let k in localCart) { initCount += localCart[k].qty; }
+            document.getElementById('cartCount').innerText = initCount;
+            renderSubCategories();
+        });
+
+        const cartIconBtn = document.getElementById('cartIconBtn');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCartDrawer = document.getElementById('closeCartDrawer');
+        const cartItemsList = document.getElementById('cartItemsList');
+
+        if(cartIconBtn) {
+            cartIconBtn.addEventListener('click', () => {
+                cartDrawer.classList.add('open');
+                cartOverlay.classList.add('active');
+                renderLocalDrawerItems();
+            });
+        }
+        function closeLocalCart() {
+            cartDrawer.classList.remove('open');
+            cartOverlay.classList.remove('active');
+        }
+        if(closeCartDrawer) closeCartDrawer.addEventListener('click', closeLocalCart);
+        if(cartOverlay) cartOverlay.addEventListener('click', closeLocalCart);
+
+        function renderLocalDrawerItems() {
+            if(!cartItemsList) return;
+            cartItemsList.innerHTML = '';
+            let subtotal = 0;
+            let itemsFound = false;
+
+            for(let key in localCart) {
+                itemsFound = true;
+                let cost = localCart[key].price * localCart[key].qty;
+                subtotal += cost;
+
+                const row = document.createElement('div');
+                row.classList.add('cart-item');
+                row.innerHTML = `
+                    <div class="cart-item-details">
+                        <h4>${key}</h4>
+                        <p>₹${localCart[key].price} x ${localCart[key].qty}</p>
+                    </div>
+                    <div class="cart-qty-controls">
+                        <button onclick="modifyLocalQty('${key}', -1)">-</button>
+                        <span>${localCart[key].qty}</span>
+                        <button onclick="modifyLocalQty('${key}', 1)">+</button>
+                    </div>
+                `;
+                cartItemsList.appendChild(row);
+            }
+
+            if(!itemsFound) {
+                cartItemsList.innerHTML = '<p class="empty-cart-msg">Your cart is empty!</p>';
+                document.getElementById('summarySubtotal').innerText = "₹0.00";
+                document.getElementById('summaryShipping').innerText = "₹0.00";
+                document.getElementById('summaryGST').innerText = "₹0.00";
+                document.getElementById('summaryGrandTotal').innerText = "₹0.00";
+                return;
+            }
+
+            let shipping = 40;
+            let gst = subtotal * 0.02;
+            let grandTotal = subtotal + shipping + gst;
+
+            document.getElementById('summarySubtotal').innerText = `₹${subtotal.toFixed(2)}`;
+            document.getElementById('summaryShipping').innerText = `₹${shipping.toFixed(2)}`;
+            document.getElementById('summaryGST').innerText = `₹${gst.toFixed(2)}`;
+            document.getElementById('summaryGrandTotal').innerText = `₹${grandTotal.toFixed(2)}`;
+        }
+
+        function modifyLocalQty(name, amt) {
+            if(!localCart[name]) return;
+            localCart[name].qty += amt;
+            if(localCart[name].qty <= 0) delete localCart[name];
+            saveAndSync();
+            renderLocalDrawerItems();
+        }
+
+        document.getElementById('localCheckoutWhatsappBtn').addEventListener('click', () => {
+            let totalBill = document.getElementById('summaryGrandTotal').innerText;
+            if(totalBill === "₹0.00" || totalBill === "") return;
+
+            const targetNum = "918824275511";
+            let msg = "*New Order Summary - The Papad House* 🏡\n\n";
+
+            for(let item in localCart) {
+                msg += `🔸 *${item}* - ${localCart[item].qty} packs x ₹${localCart[item].price} = ₹${localCart[item].price * localCart[item].qty}\n`;
+            }
+            msg += `\n-----------------------\n`;
+            msg += `📦 *Subtotal:* ${document.getElementById('summarySubtotal').innerText}\n`;
+            msg += `🚚 *Shipping:* ${document.getElementById('summaryShipping').innerText}\n`;
+            msg += `📊 *GST (2%):* ${document.getElementById('summaryGST').innerText}\n`;
+            msg += `✅ *Grand Total:* ${totalBill}\n\n`;
+            msg += `Please confirm order details!`;
+
+            window.open(`https://wa.me/${targetNum}?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+    </script>
+</body>
+</html>

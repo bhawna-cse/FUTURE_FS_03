@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Papad House</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="header-left">
+            <button class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+            <h1 class="logo" id="homeLogo" style="cursor: pointer; color: white !important;">The Papad House</h1>
+        </div>
+        <div class="header-right">
+            <button class="login-btn" id="loginBtn">Login</button>
+            <div class="cart-icon-container" id="cartIconBtn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-btn" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="#" id="sideHome"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="categories.html"><i class="fa-solid fa-list"></i> Categories</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-phone"></i> Contact Us</a></li>
+            <li><a href="#" id="sideMyOrders"><i class="fa-solid fa-box-open"></i> My Orders</a></li>
+        </ul>
+        <div class="theme-toggle-container">
+            <span>Dark Mode</span>
+            <label class="switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider round"></span>
+            </label>
+        </div>
+    </nav>
+
+    <section class="carousel-container" id="homeCarousel">
+        <div class="carousel-slide active">
+            <img src="images/ThePapadHouse_01.jpg" alt="Papad Slide 1">
+            <div class="carousel-caption">Pure Homemade Traditional Taste</div>
+        </div>
+        <div class="carousel-slide">
+            <img src="images/ThePapadHouse_02.jpg" alt="Papad Slide 2">
+            <div class="carousel-caption">100% Hygienic & Organic Ingredients</div>
+        </div>
+        <div class="carousel-slide">
+            <img src="images/ThePapadHouse_03.jpg" alt="Papad Slide 3">
+            <div class="carousel-caption">Crispy & Crunchy Traditional Treats</div>
+        </div>
+        <div class="carousel-slide">
+            <img src="images/ThePapadHouse_04.jpg" alt="Papad Slide 4">
+            <div class="carousel-caption">Order Directly on WhatsApp</div>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search papad, kurdai...">
+            <button class="voice-btn" id="voiceBtn"><i class="fa-solid fa-microphone"></i></button>
+        </div>
+    </section>
+
+    <div class="ticker-container">
+        <div class="ticker-text">
+            🎉💕 10% Discount on First Order! • 100% Homemade • Chemical Free Ingredients • Authentic Homemade Flavour • Free Shipping on order above 999/- • Handmade papads • Packed with Antioxidants • Order Directly on WhatsApp 🎉🫶🏻
+        </div>
+    </div>
+
+    <main class="main-content">
+        <h2 id="sectionTitle">Our Special Products</h2>
+        <div class="product-grid" id="productGrid">
+            
+            <div class="product-card" data-name="moong dal papad">
+                <img src="images/traditional_home_papad.jpg" alt="Moong Dal Papad">
+                <div class="product-info">
+                    <h3>Moong Dal Papad</h3>
+                    <p class="weight">400gm</p>
+                    <div class="price-container">
+                        <span class="price">₹199</span>
+                        <span class="original-price">₹300</span>
+                        <span class="discount">(34% Off)</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="add-to-cart-btn" data-name="Moong Dal Papad" data-price="199">Add</button>
+                        <button class="wishlist-btn" data-name="Moong Dal Papad"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="wheat kurdai kurdaya">
+                <img src="images/organic_wheat_gahu_kurdai.jpg" alt="Wheat Kurdai">
+                <div class="product-info">
+                    <h3>Kurdai / Kurdaya (Wheat)</h3>
+                    <p class="weight">400gm</p>
+                    <div class="price-container">
+                        <span class="price">₹199</span>
+                        <span class="original-price">₹300</span>
+                        <span class="discount">(34% Off)</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="add-to-cart-btn" data-name="Wheat Kurdai" data-price="199">Add</button>
+                        <button class="wishlist-btn" data-name="Wheat Kurdai"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="batata sabudana chakali chakri">
+                <img src="images/batata_sabudana_chakali.jpg" alt="Batata Sabudana Chakali">
+                <div class="product-info">
+                    <h3>Batata Sabudana Chakali</h3>
+                    <p class="weight">400gm</p>
+                    <div class="price-container">
+                        <span class="price">₹199</span>
+                        <span class="original-price">₹300</span>
+                        <span class="discount">(34% Off)</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="add-to-cart-btn" data-name="Batata Sabudana Chakali" data-price="199">Add</button>
+                        <button class="wishlist-btn" data-name="Batata Sabudana Chakali"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="voice-overlay" id="voiceOverlay">
+        <div class="voice-card">
+            <div class="pulse-ring"><i class="fa-solid fa-microphone"></i></div>
+            <h3>Listening...</h3>
+            <p id="voiceStatus">Say something like "Moong Papad"</p>
+            <button class="close-voice-btn" id="closeVoiceBtn">Cancel</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeLoginModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="login-header">
+                <h2>Welcome to</h2>
+                <h3 style="color: var(--primary-color);">The Papad House</h3>
+                <p id="loginModalSubtext">Sign in using your preferred gateway option</p>
+            </div>
+            
+            <div id="loginMethodsTabs">
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+                    <button class="submit-login-btn" id="btnSelectMobile" style="margin-top:0;"><i class="fa-solid fa-phone"></i> Login via Mobile Number</button>
+                    <button class="submit-login-btn" id="btnSelectGoogle" style="background:#4285F4; margin-top:0;"><i class="fa-brands fa-google"></i> Login via Google Account</button>
+                </div>
+            </div>
+
+            <form id="loginForm" style="display: none;">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-phone"></i> Mobile Number</label>
+                    <div class="input-with-prefix">
+                        <span class="prefix">+91</span>
+                        <input type="tel" id="loginMobileInput" maxlength="10" placeholder="Enter 10 digit number">
+                    </div>
+                </div>
+                <button type="submit" class="submit-login-btn">Continue</button>
+                <button type="button" class="back-to-tabs-btn" style="background:none; border:none; color:var(--primary-color); margin-top:10px; width:100%; cursor:pointer;"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            </form>
+
+            <form id="googleEmailForm" style="display: none;">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-envelope"></i> Google Email Account</label>
+                    <div class="input-with-prefix" style="padding-left:10px;">
+                        <input type="email" id="loginEmailInput" placeholder="example@gmail.com" style="padding:12px;">
+                    </div>
+                </div>
+                <button type="submit" class="submit-login-btn" style="background:#4285F4;">Send OTP to Email</button>
+                <button type="button" class="back-to-tabs-btn" style="background:none; border:none; color:var(--primary-color); margin-top:10px; width:100%; cursor:pointer;"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            </form>
+
+            <form id="channelSelectForm" style="display: none;">
+                <div class="form-group">
+                    <label style="font-size: 13px; font-weight: bold; margin-bottom: 5px; display: block;">Select OTP Routing Channel:</label>
+                    <div class="channel-container">
+                        <input type="radio" id="chanSMS" name="otpChannel" value="SMS" checked>
+                        <label for="chanSMS" class="channel-label"><i class="fa-solid fa-comment-sms"></i> Via SMS</label>
+                        
+                        <input type="radio" id="chanWA" name="otpChannel" value="WhatsApp">
+                        <label for="chanWA" class="channel-label"><i class="fa-brands fa-whatsapp" style="color:#25d366;"></i> WhatsApp</label>
+                    </div>
+                </div>
+                <button type="submit" class="submit-login-btn">Send OTP Code</button>
+                <button type="button" id="backToMobileInput" style="background:none; border:none; color:var(--primary-color); margin-top:10px; width:100%; cursor:pointer;"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            </form>
+
+            <form id="otpForm" style="display: none;">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-lock"></i> Enter 4-Digit Security Code</label>
+                    <input type="text" id="otpInput" maxlength="4" placeholder="XXXX" style="padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; text-align: center; font-size: 18px; letter-spacing: 8px; background: var(--bg-color); color: var(--text-color); outline: none;">
+                </div>
+                <button type="submit" class="submit-login-btn" style="background: #2e7d32;">Verify & Login</button>
+                <p style="text-align: center; font-size: 12px; margin-top: 10px; color: #777;">Didn't capture? <a href="#" id="resendOtpBtn" style="color: var(--primary-color); text-decoration: none;">Resend OTP</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Your Cart</h3>
+            <button class="close-cart-btn" id="closeCartDrawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items-container" id="cartItemsList">
+            <p class="empty-cart-msg">Your cart is empty!</p>
+        </div>
+        <div class="cart-summary-panel">
+            <div class="summary-row"><span>Subtotal:</span><span id="summarySubtotal">₹0.00</span></div>
+            <div class="summary-row"><span>Shipping Charge:</span><span id="summaryShipping">₹40.00</span></div>
+            <div class="summary-row"><span>GST (2%):</span><span id="summaryGST">₹0.00</span></div>
+            <hr class="summary-divider">
+            <div class="summary-row total-row-green"><span>Grand Total:</span><span id="summaryGrandTotal">₹0.00</span></div>
+            <button class="checkout-whatsapp-btn" id="checkoutWhatsappBtn"><i class="fa-brands fa-whatsapp"></i> Order Directly via WhatsApp</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Item added to cart!</div>
+
+    <footer class="bottom-nav">
+        <button class="nav-item active" id="bottomHome">
+            <i class="fa-solid fa-house"></i><span>Home</span>
+        </button>
+        <a href="categories.html" class="nav-item">
+            <i class="fa-solid fa-table-cells-large"></i><span>Categories</span>
+        </a>
+        <a href="contact.html" class="nav-item">
+            <i class="fa-solid fa-phone"></i><span>Contact Us</span>
+        </a>
+        <button class="nav-item" id="bottomWishlist">
+            <i class="fa-solid fa-heart"></i><span>Wishlist</span>
+        </button>
+        <button class="nav-item" id="bottomMyOrders">
+            <i class="fa-solid fa-box"></i><span>My Orders</span>
+        </button>
+    </footer>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - The Papad House</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="contact-page">
+
+    <header class="top-header">
+        <div class="header-left">
+            <a href="index.html" class="menu-btn"><i class="fa-solid fa-arrow-left"></i></a>
+            <h1 class="logo" style="color: white !important;">Contact Us</h1>
+        </div>
+        <div class="header-right">
+            <a href="https://wa.me/918824275511" target="_blank" style="color: white; font-size: 20px;"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </header>
+
+    <main class="main-content" style="padding-bottom: 40px;">
+        <div style="text-align: center; margin: 20px 0;">
+            <h2 style="color: var(--primary-color);">Get In Touch With Us</h2>
+            <p style="font-size: 14px; color: #777;">Have any custom bulk batch orders queries? Connect directly with us!</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px;">
+            <a href="tel:+918824275511" style="text-decoration: none; color: inherit;">
+                <div style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 6px var(--shadow);">
+                    <div style="background: var(--primary-light); color: var(--primary-color); width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px;">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 14px; color: var(--text-color);">Call Directly</h4>
+                        <p style="font-size: 13px; color: #777;">+91 88242 75511</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/918824275511" target="_blank" style="text-decoration: none; color: inherit;">
+                <div style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 6px var(--shadow);">
+                    <div style="background: #e8f5e9; color: #25d366; width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px;">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 14px; color: var(--text-color);">Chat on WhatsApp</h4>
+                        <p style="font-size: 13px; color: #777;">Instant Routing Messaging Support</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px var(--shadow);">
+            <h3 style="font-size: 15px; margin-bottom: 15px; color: var(--text-color);">Drop an Electronic Suggestion</h3>
+            <form id="contactSuggestionForm">
+                <div style="margin-bottom: 12px; display:flex; flex-direction:column; gap:5px;">
+                    <label style="font-size: 12px; color: var(--text-color);">Full Identity Name</label>
+                    <input type="text" id="contactName" required style="width: 100%; padding: 11px; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-color); color: var(--text-color); outline:none;">
+                </div>
+                <div style="margin-bottom: 12px; display:flex; flex-direction:column; gap:5px;">
+                    <label style="font-size: 12px; color: var(--text-color);">Mobile Number</label>
+                    <input type="tel" id="contactMobile" maxlength="10" required style="width: 100%; padding: 11px; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-color); color: var(--text-color); outline:none;">
+                </div>
+                <div style="margin-bottom: 15px; display:flex; flex-direction:column; gap:5px;">
+                    <label style="font-size: 12px; color: var(--text-color);">Feedback Details Message</label>
+                    <textarea rows="4" id="contactMessage" required style="width: 100%; padding: 11px; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-color); color: var(--text-color); resize: none; outline:none;"></textarea>
+                </div>
+                <button type="submit" style="width: 100%; background: var(--primary-color); color: white; border: none; padding: 12px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size:14px;">Submit Feedback Message</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="categories.html" class="nav-item"><i class="fa-solid fa-table-cells-large"></i><span>Categories</span></a>
+        <a href="contact.html" class="nav-item active"><i class="fa-solid fa-phone"></i><span>Contact Us</span></a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-heart"></i><span>Wishlist</span></a>
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-box"></i><span>My Orders</span></a>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Form parsing logic linked straight to your provided number target
+        document.getElementById('contactSuggestionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const mobile = document.getElementById('contactMobile').value;
+            const msg = document.getElementById('contactMessage').value;
+            const mummyNumber = "918824275511";
+
+            let compiledText = `*New Website Suggestion/Feedback* 📬\n\n`;
+            compiledText += `👤 *Name:* ${name}\n`;
+            compiledText += `📞 *Contact mobile:* +91 ${mobile}\n`;
+            compiledText += `✉️ *Message:* ${msg}`;
+
+            window.open(`https://wa.me/${mummyNumber}?text=${encodeURIComponent(compiledText)}`, '_blank');
+            this.reset();
+        });
+
+        // Instant dark theme setup on startup context mapping
+        document.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem('siteTheme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
